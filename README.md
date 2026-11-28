@@ -1,58 +1,242 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Penjualan Online
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web penjualan online berbasis Laravel yang menyediakan fitur pengelolaan produk, kategori, persediaan, keranjang belanja, checkout, transaksi, dan administrasi pesanan.
 
-## About Laravel
+Proyek ini dikembangkan sebagai tugas praktikum Laravel dengan penerapan autentikasi, otorisasi berbasis role, REST API, automated testing, dan deployment.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Informasi Proyek
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Informasi | Keterangan |
+|---|---|
+| Nama Proyek | Penjualan Online |
+| Framework | Laravel 13 |
+| Bahasa Pemrograman | PHP |
+| Database Lokal | MariaDB / MySQL |
+| Database Production | Railway MySQL |
+| Deployment | Vercel |
+| API Authentication | Laravel Sanctum |
+| API Format | JSON |
+| Repository | https://github.com/Alifram/penjualan-online |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Production
 
-## Learning Laravel
+- **Aplikasi:** https://penjualan-online-nine.vercel.app
+- **API Base URL:** https://penjualan-online-nine.vercel.app/api/v1
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Fitur Aplikasi
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Autentikasi dan Hak Akses
+- Registrasi dan login pengguna.
+- Logout.
+- Pengelolaan akses berdasarkan role Admin dan Customer.
+- Middleware untuk membatasi halaman administrator.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 2. Master Data
+- Pengelolaan kategori produk.
+- Pengelolaan produk.
+- Pengelolaan informasi harga, SKU, gambar, dan status produk.
 
-## Agentic Development
+### 3. Inventory dan Pengiriman
+- Pengelolaan stok produk.
+- Pencatatan pergerakan stok.
+- Pengelolaan layanan pengiriman.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 4. Storefront
+- Menampilkan katalog produk.
+- Pencarian dan filter produk.
+- Menampilkan informasi produk.
+
+### 5. Keranjang dan Checkout
+- Menambahkan produk ke keranjang.
+- Memperbarui jumlah produk.
+- Proses checkout.
+- Pembuatan pesanan.
+
+### 6. Administrasi Pesanan
+- Melihat daftar pesanan.
+- Melihat detail pesanan.
+- Pengelolaan status pesanan.
+
+### 7. REST API
+- API katalog produk.
+- API autentikasi.
+- API checkout dan pesanan.
+- API khusus Admin untuk melihat stok produk.
+
+## Teknologi yang Digunakan
+
+- Laravel 13
+- PHP 8.5
+- MySQL / MariaDB
+- Laravel Sanctum
+- Blade
+- PHPUnit
+- Postman
+- Git dan GitHub
+- Vercel
+- Railway MySQL
+
+## Instalasi Lokal
+
+### Persyaratan
+- PHP yang kompatibel dengan Laravel 13.
+- Composer.
+- MySQL atau MariaDB.
+- Git.
+- Node.js dan NPM.
+
+### Langkah Instalasi
+
+1. Clone repository:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/Alifram/penjualan-online.git
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. Masuk ke direktori proyek:
 
-## Contributing
+```bash
+cd penjualan-online
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Instal dependensi PHP:
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. Salin file konfigurasi lingkungan:
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Pada Windows PowerShell, perintah alternatif:
 
-## License
+```powershell
+Copy-Item .env.example .env
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+5. Buat application key:
+
+```bash
+php artisan key:generate
+```
+
+6. Konfigurasikan koneksi database pada file `.env` sesuai database lokal.
+
+7. Jalankan migrasi:
+
+```bash
+php artisan migrate
+```
+
+8. Jika diperlukan, jalankan seeder:
+
+```bash
+php artisan db:seed
+```
+
+9. Buat symbolic link storage:
+
+```bash
+php artisan storage:link
+```
+
+10. Jalankan aplikasi:
+
+```bash
+php artisan serve
+```
+
+Buka aplikasi melalui:
+
+`http://127.0.0.1:8000`
+
+## Pengujian
+
+Pengujian otomatis menggunakan PHPUnit.
+
+Jalankan seluruh pengujian:
+
+```bash
+php artisan test
+```
+
+Pengujian API evaluasi individu:
+
+```bash
+php artisan test --filter=ProductStockApiTest
+```
+
+Hasil pengujian endpoint evaluasi individu:
+
+- Admin berhasil melihat stok produk: 200 OK.
+- Customer ditolak mengakses stok produk: 403 Forbidden.
+- Hasil: 2 tests passed (7 assertions).
+
+## Dokumentasi REST API
+
+Dokumentasi API evaluasi individu tersedia pada file:
+
+[`API-EVALUASI.md`](API-EVALUASI.md)
+
+### Admin Product Stock API
+
+| Informasi | Keterangan |
+|---|---|
+| Method | GET |
+| Endpoint | `/api/v1/admin/products/{product}/stock` |
+| Authentication | Laravel Sanctum Bearer Token |
+| Authorization | Admin only |
+| Response sukses | 200 OK |
+| Customer | 403 Forbidden |
+
+Contoh Production:
+
+```http
+GET https://penjualan-online-nine.vercel.app/api/v1/admin/products/1/stock
+```
+
+## Pengujian API dengan Postman
+
+Pengujian API dilakukan menggunakan collection `Online Sales REST API`.
+
+Skenario pengujian meliputi:
+
+1. Login Admin.
+2. Login Customer.
+3. Admin melihat stok produk.
+4. Customer mencoba mengakses endpoint stok produk dan mendapatkan respons 403 Forbidden.
+
+## Git Milestones
+
+Pengembangan proyek dilakukan menggunakan branch dan tag Git untuk memisahkan setiap tahapan pekerjaan.
+
+| Milestone | Tag |
+|---|---|
+| Setup Proyek | `m0-setup` |
+| Authentication dan Role | `m1-auth-role` |
+| Master Kategori dan Produk | `m2-master-product` |
+| Inventory dan Shipping | `m3-inventory-shipping` |
+| Storefront | `m4-storefront` |
+| Shopping Cart | `m5-cart` |
+| Checkout | `m6-checkout` |
+| Order Administration | `m7-order-admin` |
+| Final QA | `m8-final` |
+| REST API | `m9-rest-api` |
+| API Testing | `m10-api-tested` |
+| Vercel Deployment | `m11-vercel-live` |
+| Individual Evaluation | `m12-individual-evaluation` |
+
+## Repository
+
+GitHub:
+
+https://github.com/Alifram/penjualan-online
+
+## Catatan Keamanan
+
+- Jangan mengunggah file `.env` ke repository publik.
+- Jangan membagikan API token, password, atau kredensial database.
+- Gunakan konfigurasi environment yang sesuai untuk deployment Production.
